@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahasa Inggris Wajib | Cambridge Empower B2 (Unit 1 & 2)</title>
+  <style>
+    :root {
+      --primary: #6b1d5c;
+      --primary-dark: #4d1242;
+      --secondary: #e11d74;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --accent-soft: #fdf2f8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand span {
+      background: var(--secondary);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--accent-soft);
+      color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--secondary));
+      color: #fff;
+      padding: 3rem 1.25rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      opacity: 0.92;
+      margin-bottom: 1.75rem;
+    }
+
+    .student-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 1.1rem 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      text-align: left;
+    }
+
+    .student-item small {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      opacity: 0.8;
+    }
+
+    .student-item strong {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .sub-title {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin: 1.25rem 0 0.6rem;
+      border-left: 4px solid var(--secondary);
+      padding-left: 0.75rem;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .mini-box {
+      background: var(--accent-soft);
+      border: 1px solid #fbcfe8;
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .mini-box h4 {
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    /* Grammar Blocks */
+    .grammar-block {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.85rem 0;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .formula-table th,
+    .formula-table td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+    }
+
+    .formula-table th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-right: 0.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .example-list {
+      margin-top: 0.6rem;
+      padding-left: 1.25rem;
+    }
+
+    .example-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Vocabulary Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .vocab-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.93rem;
+    }
+
+    .vocab-table th,
+    .vocab-table td {
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+    }
+
+    .vocab-table th {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    .vocab-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    /* Quiz Styling */
+    .quiz-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+      background: #fff;
+    }
+
+    .quiz-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--secondary);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .quiz-question {
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .option-label:hover {
+      background: #f1f5f9;
+    }
+
+    .feedback {
+      margin-top: 0.65rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+    }
+
+    .feedback.correct {
+      display: block;
+      background: #dcfce7;
+      color: var(--success);
+    }
+
+    .feedback.wrong {
+      display: block;
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 1.6rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 0.5rem;
+    }
+
+    .score-banner {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 2px solid var(--secondary);
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (max-width: 600px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .btn-outline {
+        margin-left: 0;
+        margin-top: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        EMPOWER B2 STUDY GUIDE <span>UNIT 1 &amp; 2</span>
+      </div>
+      <nav aria-label="Main Navigation">
+        <button class="nav-btn active" onclick="showTab('home', this)">Home</button>
+        <button class="nav-btn" onclick="showTab('unit1', this)">Unit 1: Outstanding People</button>
+        <button class="nav-btn" onclick="showTab('unit2', this)">Unit 2: Survival</button>
+        <button class="nav-btn" onclick="showTab('quiz', this)">Interactive Quiz (10)</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="badge">INTERACTIVE LEARNING WEBSITE • CAMBRIDGE EMPOWER SECOND EDITION B2</div>
+      <h1>English Wajib Digital Study Guide: Unit 1 &amp; Unit 2</h1>
+      <p>Comprehensive grammar formulas, curated textbook vocabulary, and interactive self-assessment covering <em>Outstanding People</em> and <em>Survival</em>.</p>
+
+      <div class="student-card">
+        <div class="student-item">
+          <small>Student Name (Individual)</small>
+          <strong>Radithya Arif Sulthani</strong>
+        </div>
+        <div class="student-item">
+          <small>Subject</small>
+          <strong>Bahasa Inggris Wajib</strong>
+        </div>
+        <div class="student-item">
+          <small>Class</small>
+          <strong contenteditable="true" title="Click to edit class">XI (SMAIT Al-Ittihad)</strong>
+        </div>
+        <div class="student-item">
+          <small>Textbook Reference</small>
+          <strong>Cambridge Empower B2 (2nd Ed.)</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- HOME TAB -->
+    <section id="home" class="tab-section active">
+      <div class="card">
+        <h2 class="section-title">Welcome to the Study Guide</h2>
+        <p>This interactive learning platform summarizes the essential grammar rules, communicative objectives, and key vocabulary from <strong>Unit 1 (Outstanding People)</strong> and <strong>Unit 2 (Survival)</strong> of the <em>Cambridge Empower Second Edition B2 Upper Intermediate</em> textbook.</p>
+
+        <div class="overview-grid">
+          <div class="mini-box">
+            <h4>Unit 1: Outstanding People</h4>
+            <p>Focuses on discussing inspiring figures, personal qualities, overcoming challenges, checking understanding, and writing articles using <strong>Review of Tenses</strong> and <strong>Question Forms</strong>.</p>
+          </div>
+          <div class="mini-box">
+            <h4>Unit 2: Survival</h4>
+            <p>Focuses on natural disasters, dangerous situations, giving safety advice, responding to compliments, and writing guidelines using <strong>Narrative Tenses</strong> and <strong>Future Time Clauses &amp; Conditionals</strong>.</p>
+          </div>
+          <div class="mini-box">
+            <h4>Interactive Practice Quiz</h4>
+            <p>Test your mastery with 10 multiple-choice questions (5 from Unit 1 and 5 from Unit 2) featuring instant automated scoring and grammar explanations.</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem;">
+          <button class="btn-primary" onclick="showTab('unit1', document.querySelectorAll('.nav-btn')[1])">Start Unit 1 →</button>
+          <button class="btn-outline" onclick="showTab('quiz', document.querySelectorAll('.nav-btn')[3])">Jump to Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIT 1 TAB -->
+    <section id="unit1" class="tab-section">
+      <div class="card">
+        <h2 class="section-title">Unit 1: Outstanding People</h2>
+        <p><strong>Topic &amp; Theme Overview:</strong> Unit 1 explores what makes individuals extraordinary—from famous scientists like Jocelyn Bell Burnell to everyday people who overcome difficult challenges. Communicative skills include discussing people we admire (1A), talking about challenges (1B), explaining a process and checking understanding (1C), and organizing an article (1D).</p>
+
+        <h3 class="sub-title">1. Grammar Focus A: Review of Tenses (Lesson 1A)</h3>
+        <div class="grammar-block">
+          <p>Used to contrast habits, ongoing actions, finished past events, and past actions with present relevance when describing someone's life and achievements.</p>
+          <p style="margin-top: 0.5rem;">
+            <span class="tag">Time Markers:</span>
+            <span class="tag">usually / always (Present Simple)</span>
+            <span class="tag">at the moment / currently (Present Continuous)</span>
+            <span class="tag">in 1967 / yesterday (Past Simple)</span>
+            <span class="tag">since / for / already (Present Perfect)</span>
+          </p>
+
+          <table class="formula-table">
+            <thead>
+              <tr>
+                <th>Tense</th>
+                <th>Affirmative (+)</th>
+                <th>Negative (-)</th>
+                <th>Interrogative (?)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Present Simple</strong><br><small>Facts &amp; routines</small></td>
+                <td>S + V1 (-s/-es)</td>
+                <td>S + do/does + not + V1</td>
+                <td>Do/Does + S + V1?</td>
+              </tr>
+              <tr>
+                <td><strong>Present Continuous</strong><br><small>Happening now</small></td>
+                <td>S + am/is/are + V-ing</td>
+                <td>S + am/is/are + not + V-ing</td>
+                <td>Am/Is/Are + S + V-ing?</td>
+              </tr>
+              <tr>
+                <td><strong>Past Simple</strong><br><small>Completed past</small></td>
+                <td>S + V2 (regular/irregular)</td>
+                <td>S + did + not + V1</td>
+                <td>Did + S + V1?</td>
+              </tr>
+              <tr>
+                <td><strong>Present Perfect</strong><br><small>Past to present link</small></td>
+                <td>S + have/has + V3</td>
+                <td>S + have/has + not + V3</td>
+                <td>Have/Has + S + V3?</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <strong>Original Examples:</strong>
+          <ul class="example-list">
+            <li><em>(Present Simple)</em> Dedicated researchers <strong>publish</strong> their findings to help society understand space.</li>
+            <li><em>(Past Simple)</em> Jocelyn Bell Burnell <strong>discovered</strong> the first radio pulsars while she was a postgraduate student.</li>
+            <li><em>(Present Perfect)</em> She <strong>has inspired</strong> thousands of young women to pursue careers in astrophysics.</li>
+          </ul>
+        </div>
+
+        <h3 class="sub-title">2. Grammar Focus B: Question Forms (Lesson 1B)</h3>
+        <div class="grammar-block">
+          <p>Covers object questions (using auxiliary verbs), subject questions (where <em>who/what</em> is the subject, so no auxiliary <em>do/did</em> is used), questions ending with prepositions, and indirect questions for politeness.</p>
+          <p style="margin-top: 0.5rem;">
+            <span class="tag">Usage Rules:</span>
+            <span class="tag">Indirect intros: Could you tell me... / Do you know...</span>
+            <span class="tag">Statement word order in indirect questions</span>
+          </p>
+
+          <table class="formula-table">
+            <thead>
+              <tr>
+                <th>Question Type</th>
+                <th>Structure / Formula</th>
+                <th>Key Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Object Question</strong></td>
+                <td>Wh- + Auxiliary + Subject + Main Verb?</td>
+                <td>Auxiliary (do/did/have) precedes the subject.</td>
+              </tr>
+              <tr>
+                <td><strong>Subject Question</strong></td>
+                <td>Who / What + Main Verb (V2 / V-s) + Object?</td>
+                <td>No <em>do/does/did</em> needed in affirmative form.</td>
+              </tr>
+              <tr>
+                <td><strong>Indirect Question</strong></td>
+                <td>Intro phrase + Wh-/if + Subject + Verb</td>
+                <td>No inversion; verb follows normal statement order.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <strong>Original Examples:</strong>
+          <ul class="example-list">
+            <li><em>(Object Question)</em> What kind of challenge <strong>did you attempt</strong> during the 30-day project?</li>
+            <li><em>(Subject Question)</em> <strong>Who motivated</strong> you to keep practicing when the task became difficult?</li>
+            <li><em>(Indirect Question)</em> Could you tell me <strong>how long it took</strong> to finish your first marathon?</li>
+          </ul>
+        </div>
+
+        <h3 class="sub-title">3. Key Vocabulary (Unit 1: Character, Challenges &amp; Wordpower <em>make</em>)</h3>
+        <div class="table-wrap">
+          <table class="vocab-table">
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Vocabulary</th>
+                <th>Meaning</th>
+                <th>Context Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><strong>determined</strong> (adj)</td><td>Having a strong desire to do something and not letting anything stop you</td><td>She was <em>determined</em> to complete her engineering degree despite financial obstacles.</td></tr>
+              <tr><td>2</td><td><strong>inspiring</strong> (adj)</td><td>Exciting and encouraging people to do or feel something positive</td><td>His speech about overcoming failure was deeply <em>inspiring</em> to the students.</td></tr>
+              <tr><td>3</td><td><strong>motivated</strong> (adj)</td><td>Very keen and enthusiastic to achieve a goal</td><td>Highly <em>motivated</em> learners often set clear weekly study targets.</td></tr>
+              <tr><td>4</td><td><strong>respected</strong> (adj)</td><td>Admired by many people because of achievements or qualities</td><td>Professor Habibie was a widely <em>respected</em> aerospace engineer.</td></tr>
+              <tr><td>5</td><td><strong>stubborn</strong> (adj)</td><td>Refusing to change one's mind or behavior even when advised</td><td>He can be too <em>stubborn</em> to ask for help when he makes a mistake.</td></tr>
+              <tr><td>6</td><td><strong>arrogant</strong> (adj)</td><td>Behaving as if one is more important or smarter than others</td><td>Despite winning several awards, the scientist never sounded <em>arrogant</em>.</td></tr>
+              <tr><td>7</td><td><strong>loyal</strong> (adj)</td><td>Always supporting friends, a team, or beliefs faithfully</td><td>True teammates remain <em>loyal</em> even during losing seasons.</td></tr>
+              <tr><td>8</td><td><strong>sensitive</strong> (adj)</td><td>Easily understanding others' feelings or easily upset</td><td>A good leader is <em>sensitive</em> to the stress levels of team members.</td></tr>
+              <tr><td>9</td><td><strong>have a go at</strong> (phr)</td><td>To try doing something new or challenging</td><td>I decided to <em>have a go at</em> public speaking during the school assembly.</td></tr>
+              <tr><td>10</td><td><strong>keep it up</strong> (phr)</td><td>To continue doing something at the same good standard</td><td>Your daily running pace is improving—<em>keep it up</em>!</td></tr>
+              <tr><td>11</td><td><strong>make an effort</strong> (phr)</td><td>To try hard to achieve something</td><td>You must <em>make an effort</em> to review grammar notes every evening.</td></tr>
+              <tr><td>12</td><td><strong>give up</strong> (phr v)</td><td>To stop trying to do something before finishing</td><td>Even after three failed prototypes, the team refused to <em>give up</em>.</td></tr>
+              <tr><td>13</td><td><strong>manage to</strong> (v)</td><td>To succeed in doing something difficult</td><td>They <em>managed to</em> finish the documentary before the competition deadline.</td></tr>
+              <tr><td>14</td><td><strong>work out</strong> (phr v)</td><td>To find the answer to a problem or develop successfully</td><td>It took two hours to <em>work out</em> the solution to the physics equation.</td></tr>
+              <tr><td>15</td><td><strong>make a difference</strong> (phr)</td><td>To have an important positive effect on a situation</td><td>Small community recycling programs can <em>make a difference</em> locally.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIT 2 TAB -->
+    <section id="unit2" class="tab-section">
+      <div class="card">
+        <h2 class="section-title">Unit 2: Survival</h2>
+        <p><strong>Topic &amp; Theme Overview:</strong> Unit 2 focuses on human resilience in extreme situations—from surviving at sea and animal encounters to coping with natural disasters. Learners practice telling survival stories (2A), giving safety advice (2B), giving and responding to compliments (2C), and writing clear safety guidelines in a leaflet (2D).</p>
+
+        <h3 class="sub-title">1. Grammar Focus A: Narrative Tenses (Lesson 2A)</h3>
+        <div class="grammar-block">
+          <p>Used together to tell a clear story in the past: setting the background scene, describing main sequential events, and referring to actions that happened earlier.</p>
+          <p style="margin-top: 0.5rem;">
+            <span class="tag">Time Markers:</span>
+            <span class="tag">while / as (Past Continuous)</span>
+            <span class="tag">when / suddenly / then (Past Simple)</span>
+            <span class="tag">by the time / before / already (Past Perfect)</span>
+          </p>
+
+          <table class="formula-table">
+            <thead>
+              <tr>
+                <th>Narrative Tense</th>
+                <th>Affirmative (+)</th>
+                <th>Negative (-)</th>
+                <th>Interrogative (?)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Past Simple</strong><br><small>Main story events</small></td>
+                <td>S + V2</td>
+                <td>S + did not + V1</td>
+                <td>Did + S + V1?</td>
+              </tr>
+              <tr>
+                <td><strong>Past Continuous</strong><br><small>Background / interrupted action</small></td>
+                <td>S + was/were + V-ing</td>
+                <td>S + was/were + not + V-ing</td>
+                <td>Was/Were + S + V-ing?</td>
+              </tr>
+              <tr>
+                <td><strong>Past Perfect</strong><br><small>Earlier past action</small></td>
+                <td>S + had + V3</td>
+                <td>S + had + not + V3</td>
+                <td>Had + S + V3?</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <strong>Original Examples:</strong>
+          <ul class="example-list">
+            <li><em>(Past Continuous + Past Simple)</em> The hikers <strong>were walking</strong> along the ridge when a thick fog suddenly <strong>rolled</strong> in.</li>
+            <li><em>(Past Perfect)</em> By the time the rescue boat arrived, the sailors <strong>had spent</strong> three days drifting at sea.</li>
+            <li><em>(Negative Narrative)</em> They <strong>had not brought</strong> a spare compass, so navigating through the forest became risky.</li>
+          </ul>
+        </div>
+
+        <h3 class="sub-title">2. Grammar Focus B: Future Time Clauses &amp; Conditionals (Lesson 2B)</h3>
+        <div class="grammar-block">
+          <p>Used to give warnings, survival rules, and advice about possible future dangers. <strong>Crucial Rule:</strong> Use a <em>present tense</em> (not <em>will</em>) after future time conjunctions (<em>when, as soon as, until, before, after, unless, in case</em>).</p>
+          <p style="margin-top: 0.5rem;">
+            <span class="tag">Conjunctions:</span>
+            <span class="tag">if / unless</span>
+            <span class="tag">as soon as / when</span>
+            <span class="tag">until / before / in case</span>
+          </p>
+
+          <table class="formula-table">
+            <thead>
+              <tr>
+                <th>Structure Type</th>
+                <th>Condition / Time Clause</th>
+                <th>Main Clause (Result / Advice)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Zero Conditional</strong><br><small>General facts &amp; rules</small></td>
+                <td>If / When + S + Present Simple</td>
+                <td>S + Present Simple (or Imperative)</td>
+              </tr>
+              <tr>
+                <td><strong>First Conditional</strong><br><small>Real future possibility</small></td>
+                <td>If / Unless + S + Present Simple</td>
+                <td>S + will / won't / might + V1</td>
+              </tr>
+              <tr>
+                <td><strong>Future Time Clause</strong><br><small>Sequence in future</small></td>
+                <td>As soon as / Until / Before + S + Present Simple</td>
+                <td>S + will + V1 (or Imperative)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <strong>Original Examples:</strong>
+          <ul class="example-list">
+            <li><em>(Zero Conditional / Imperative)</em> If you <strong>encounter</strong> a wild bear, <strong>do not run</strong> away suddenly.</li>
+            <li><em>(First Conditional)</em> You <strong>will get</strong> dehydrated quickly unless you <strong>carry</strong> enough clean water.</li>
+            <li><em>(Future Time Clause)</em> Stay inside the shelter until the storm <strong>passes</strong> completely.</li>
+          </ul>
+        </div>
+
+        <h3 class="sub-title">3. Key Vocabulary (Unit 2: <em>get</em> Expressions, Environment &amp; Wordpower <em>face</em>)</h3>
+        <div class="table-wrap">
+          <table class="vocab-table">
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Vocabulary</th>
+                <th>Meaning</th>
+                <th>Context Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><strong>get lost</strong> (phr)</td><td>To not know where you are or how to find your way</td><td>Campers can easily <em>get lost</em> if they leave the marked trail.</td></tr>
+              <tr><td>2</td><td><strong>get injured</strong> (phr)</td><td>To suffer physical harm or a wound</td><td>Always wear sturdy boots so you do not <em>get injured</em> on rocky slopes.</td></tr>
+              <tr><td>3</td><td><strong>get rescued</strong> (phr)</td><td>To be saved from a dangerous or difficult situation</td><td>The stranded climbers used a flare to <em>get rescued</em> before nightfall.</td></tr>
+              <tr><td>4</td><td><strong>get caught in</strong> (phr)</td><td>To be trapped unexpectedly in bad weather or traffic</td><td>We <em>got caught in</em> a heavy tropical thunderstorm on our way home.</td></tr>
+              <tr><td>5</td><td><strong>get away</strong> (phr v)</td><td>To escape from a dangerous place or animal</td><td>The gazelle ran fast enough to <em>get away</em> from the predator.</td></tr>
+              <tr><td>6</td><td><strong>get over</strong> (phr v)</td><td>To recover from an illness, shock, or frightening event</td><td>It took several weeks for him to <em>get over</em> the shock of the earthquake.</td></tr>
+              <tr><td>7</td><td><strong>at risk</strong> (phr)</td><td>In danger of harm, damage, or extinction</td><td>Coastal villages are <em>at risk</em> of flooding during severe cyclones.</td></tr>
+              <tr><td>8</td><td><strong>endangered</strong> (adj)</td><td>In danger of disappearing forever (extinct)</td><td>The Sumatran tiger is a critically <em>endangered</em> species.</td></tr>
+              <tr><td>9</td><td><strong>habitat</strong> (n)</td><td>The natural home or environment of an animal or plant</td><td>Deforestation destroys the natural <em>habitat</em> of many forest birds.</td></tr>
+              <tr><td>10</td><td><strong>species</strong> (n)</td><td>A group of similar living organisms</td><td>Scientists discovered a new <em>species</em> of frog in the rainforest.</td></tr>
+              <tr><td>11</td><td><strong>extinct</strong> (adj)</td><td>No longer existing anywhere on Earth</td><td>Dinosaurs became <em>extinct</em> millions of years ago.</td></tr>
+              <tr><td>12</td><td><strong>protected</strong> (adj)</td><td>Kept safe from harm or hunting by law</td><td>Sea turtles are legally <em>protected</em> along these nesting beaches.</td></tr>
+              <tr><td>13</td><td><strong>face a challenge</strong> (phr)</td><td>To confront and deal with a difficult problem</td><td>Emergency responders <em>face a challenge</em> when roads are blocked by landslides.</td></tr>
+              <tr><td>14</td><td><strong>can't face</strong> (phr)</td><td>To feel unable to deal with something unpleasant</td><td>After hiking for twelve hours, she <em>couldn't face</em> cooking dinner.</td></tr>
+              <tr><td>15</td><td><strong>face the fact</strong> (phr)</td><td>To accept that a difficult situation is true</td><td>Communities must <em>face the fact</em> that extreme weather events require early preparation.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ TAB -->
+    <section id="quiz" class="tab-section">
+      <div class="card">
+        <h2 class="section-title">Interactive Practice Quiz (Unit 1 &amp; Unit 2)</h2>
+        <p>Answer all 10 multiple-choice questions below (5 from Unit 1 and 5 from Unit 2), then click <strong>Check Answers</strong> to view your score and explanations.</p>
+
+        <form id="quiz-form" style="margin-top: 1.25rem;">
+          <!-- Q1 -->
+          <div class="quiz-item" data-answer="b" data-explanation="Subject question: 'Who' is the subject, so no auxiliary 'did' is used before the past verb 'discovered'.">
+            <div class="quiz-meta">Question 1 • Unit 1 (Questions)</div>
+            <div class="quiz-question">1. Which sentence is grammatically correct as a subject question?</div>
+            <div class="options">
+              <label class="option-label"><input type="radio" name="q1" value="a"> Who did discover the first radio pulsars in 1967?</label>
+              <label class="option-label"><input type="radio" name="q1" value="b"> Who discovered the first radio pulsars in 1967?</label>
+              <label class="option-label"><input type="radio" name="q1" value="c"> Who was discover the first radio pulsars in 1967?</label>
+            </div>
+            <div class="feedback"></div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="quiz-item" data-answer="c" data-explanation="Indirect questions use normal statement word order (subject + verb) without auxiliary inversion.">
+            <div class="quiz-meta">Question 2 • Unit 1 (Indirect Questions)</div>
+            <div class="quiz-question">2. Could you tell me what time ________?</div>
+            <div class="options">
+              <label class="option-label"><input type="radio" name="q2" value="a"> does the seminar start</label>
+              <label class="option-label"><input type="radio" name="q2" value="b"> starts the seminar</label>
+              <label class="option-label"><input type="radio" name="q2" value="c"> the seminar starts</label>
+            </div>
+            <div class="feedback"></div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="quiz-item" data-answer="a" data-explanation="Present Perfect ('has written') connects past achievements with the present moment ('so far').">
+            <div class="quiz-meta">Question 3 • Unit 1 (Review of Tenses)</div>
+            <div class="quiz-question">3. Dr. Tanaka is an inspiring researcher; she ________ four books on marine biology so far.</div>
+            <div class="options">
+              <label class="option-label"><input type="radio" name="q3" value="a"> has written</label>
+              <label class="option-label"><input type="radio" name="q3" value="b"> wrote</label>
+              <label class="option-label"><input type="radio" name="q3" value="c"> was writing</label>
+            </div>
+            <div class="feedback"></div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="quiz-item" data-answer="b" data-explanation="'Determined' describes someone who refuses to stop trying despite difficulties.">
+            <div class="quiz-meta">Question 4 • Unit 1 (Vocabulary: Character Adjectives)</div>
+            <div class="quiz-question">4. Even after failing the entrance test twice, Rina remained ________ to become a surgeon.</div>
+            <div class="options">
+              <label class="option-label"><input type="radio" name="q4" value="a"> arrogant</label>
+              <label class="option-label"><input type="radio" name="q4" value="b"> determined</label>
+              <label class="option-label"><input type="radio" name="q4" value="c"> careless</label>
+            </div>
+            <div class="feedback"></div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="quiz-item" data-answer="a" data-explanation="'Work out' means to find a solution or calculate the answer to a problem.">
+            <div class="quiz-meta">Question 5 • Unit 1 (Vocabulary: Trying &amp; Succeeding)</div>
+            <div class="quiz-question">5. It took the engineering team all night to ________ why the radio signal kept dropping.</div>
+            <div class="options">
+              <label class="option-label"><input type="radio" name="q5" value="a"> work out</label>
+              <label class="option-label"><input type="radio" name="q5" value="b"> give up</label>
+              <label class="option-label"><input type="radio" name="q5" value="c"> have a go</label>
+            </div>
+            <div class="feedback"></div>
+          </div>
+
+          <!-- Q6 -->
+          <div class="quiz-item" data-answer="c" data-explanation="Past Perfect ('had already sunk') shows an action completed before another past event ('arrived').">
+            <div class="quiz-meta">Question 6 • Unit 2 (Narrative Tenses)</div>
+            <div class="quiz-question">6. By the time the coast guard helicopter arrived, the fishing boat ________.</div>
+            <div class="options">
+              <label class="option-label"><input type="radio" name="q6" value="a"> was sinking</label>
+              <label class="option-label"><input type="radio" name="q6" value="b"> has already sunk</label>
+              <label class="option-label"><input type="radio" name="q6" value="c"> had already sunk</label>
+            </div>
+            <div class="feedback"></div>
+          </div>
+
+          <!-- Q7 -->
+          <div class="quiz-item" data-answer="b" data-explanation="Past Continuous ('were climbing') describes the ongoing background action interrupted by the Past Simple ('began').">
+            <div class="quiz-meta">Question 7 • Unit 2 (Narrative Tenses)</div>
+            <div class="quiz-question">7. We ________ up the steep volcano trail when the ground suddenly began to shake.</div>
+            <div class="options">
+              <label class="option-label"><input type="radio" name="q7" value="a"> climbed</label>
+              <label class="option-label"><input type="radio" name="q7" value="b"> were climbing</label>
+              <label class="option-label"><input type="radio" name="q7" value="c"> had climbed</label>
+            </div>
+            <div class="feedback"></div>
+          </div>
+
+          <!-- Q8 -->
+          <div class="quiz-item" data-answer="a" data-explanation="In future time clauses after 'as soon as', use Present Simple ('reaches') instead of 'will reach'.">
+            <div class="quiz-meta">Question 8 • Unit 2 (Future Time Clauses)</div>
+            <div class="quiz-question">8. As soon as the rescue team ________ the base camp, they will send a satellite message.</div>
+            <div class="options">
+              <label class="option-label"><input type="radio" name="q8" value="a"> reaches</label>
+              <label class="option-label"><input type="radio" name="q8" value="b"> will reach</label>
+              <label class="option-label"><input type="radio" name="q8" value="c"> reached</label>
+            </div>
+            <div class="feedback"></div>
+          </div>
+
+          <!-- Q9 -->
+          <div class="quiz-item" data-answer="c" data-explanation="'Unless' means 'if not'; after 'unless', use Present Simple ('follow').">
+            <div class="quiz-meta">Question 9 • Unit 2 (Conditionals)</div>
+            <div class="quiz-question">9. Hikers might get lost in the national park unless they ________ the safety guidelines.</div>
+            <div class="options">
+              <label class="option-label"><input type="radio" name="q9" value="a"> will follow</label>
+              <label class="option-label"><input type="radio" name="q9" value="b"> followed</label>
+              <label class="option-label"><input type="radio" name="q9" value="c"> follow</label>
+            </div>
+            <div class="feedback"></div>
+          </div>
+
+          <!-- Q10 -->
+          <div class="quiz-item" data-answer="b" data-explanation="'Get caught in' means to be trapped unexpectedly by bad weather.">
+            <div class="quiz-meta">Question 10 • Unit 2 (Vocabulary: Expressions with get)</div>
+            <div class="quiz-question">10. Always check the weather forecast before sailing so you do not ________ a sudden storm.</div>
+            <div class="options">
+              <label class="option-label"><input type="radio" name="q10" value="a"> get over</label>
+              <label class="option-label"><input type="radio" name="q10" value="b"> get caught in</label>
+              <label class="option-label"><input type="radio" name="q10" value="c"> get away</label>
+            </div>
+            <div class="feedback"></div>
+          </div>
+
+          <div>
+            <button type="button" class="btn-primary" onclick="gradeQuiz()">Check Answers</button>
+            <button type="button" class="btn-outline" onclick="resetQuiz()">Reset Quiz</button>
+          </div>
+        </form>
+
+        <div id="score-banner" class="score-banner">
+          <h3 id="score-text" style="color: var(--primary); margin-bottom: 0.3rem;"></h3>
+          <p id="score-subtext" style="font-size: 0.95rem;"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Bahasa Inggris Wajib Project • Created by <strong>Radithya Arif Sulthani</strong> • Based on <em>Cambridge Empower Second Edition B2</em> (Unit 1 &amp; Unit 2)</p>
+  </footer>
+
+  <script>
+    function showTab(tabId, btnElement) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById(tabId).classList.add('active');
+      if (btnElement) {
+        btnElement.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function gradeQuiz() {
+      const items = document.querySelectorAll('.quiz-item');
+      let score = 0;
+      let unanswered = 0;
+
+      items.forEach((item, index) => {
+        const qName = 'q' + (index + 1);
+        const selected = item.querySelector(`input[name="${qName}"]:checked`);
+        const feedback = item.querySelector('.feedback');
+        const correctAns = item.getAttribute('data-answer');
+        const explanation = item.getAttribute('data-explanation');
+
+        feedback.className = 'feedback';
+
+        if (!selected) {
+          unanswered++;
+          feedback.classList.add('wrong');
+          feedback.textContent = 'Not answered. ' + explanation;
+        } else if (selected.value === correctAns) {
+          score++;
+          feedback.classList.add('correct');
+          feedback.textContent = 'Correct! ' + explanation;
+        } else {
+          feedback.classList.add('wrong');
+          feedback.textContent = 'Incorrect. ' + explanation;
+        }
+      });
+
+      const banner = document.getElementById('score-banner');
+      const scoreText = document.getElementById('score-text');
+      const scoreSub = document.getElementById('score-subtext');
+
+      banner.style.display = 'block';
+      scoreText.textContent = `Your Score: ${score} / ${items.length} (${score * 10}%)`;
+
+      if (unanswered > 0) {
+        scoreSub.textContent = `You left ${unanswered} question(s) unanswered. Review the feedback above and try again!`;
+      } else if (score >= 8) {
+        scoreSub.textContent = 'Excellent mastery of Unit 1 & Unit 2 grammar and vocabulary!';
+      } else if (score >= 5) {
+        scoreSub.textContent = 'Good effort! Review the highlighted grammar explanations above to reach 100%.';
+      } else {
+        scoreSub.textContent = 'Keep practicing! Re-read the Unit 1 and Unit 2 grammar tables and try again.';
+      }
+
+      banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function resetQuiz() {
+      document.getElementById('quiz-form').reset();
+      document.querySelectorAll('.feedback').forEach(fb => {
+        fb.className = 'feedback';
+        fb.textContent = '';
+      });
+      document.getElementById('score-banner').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
